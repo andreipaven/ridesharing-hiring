@@ -1,0 +1,112 @@
+{
+  "HomePage": {
+    "title": "Salutare mai lume mai!"
+  },
+  "header": {
+    "home": "Acasa",
+    "about": "Despre noi",
+    "contact": "Contactați-ne",
+    "applyNow": "APLICĂ ACUM"
+  },
+  "home": {
+    "heroSection": {
+      "title": "ANGAJĂM <b>ȘOFERI</b> UBER / BOLT",
+      "subtitle": "Soluții rapide și simple pentru a deveni un șofer de ridesharing",
+      "applyNow": "APLICĂ ACUM"
+    }
+  },
+  "about": {
+    "aboutUs": {
+      "title": "Despre noi",
+      "description": "Suntem o firmă tânără, motivată și serioasă, care pune accent pe profesionalism, transparență și suport constant pentru fiecare șofer."
+    },
+    "whyUs": {
+      "title": "De ce să lucrezi cu noi",
+      "description": "Procesul de înscriere este rapid și simplu, fără bătăi de cap. Oferim suport constant, plăți la timp și consultanță pentru a începe cât mai repede să câștigi, indiferent dacă ești la început sau ai experiență."
+    },
+    "cards": {
+      "c1": {
+        "title": "Inscriere simplă",
+        "description": "Proces rapid și eficient, cu minim de documente și fără drumuri inutile."
+      },
+      "c2": {
+        "title": "Asistenta completa",
+        "description": "Suport dedicat pentru activare, documentație și optimizarea câștigurilor tale."
+      }
+    }
+  },
+  "contact": {
+    "contactForm": {
+      "title": "Ai o întrebare?",
+      "labels": {
+        "fullName": "Nume",
+        "email": "Email",
+        "message": "Mesaj"
+      },
+      "button": "TRIMITE",
+      "contactInfoTitle": "Ne găsești și aici"
+    },
+    "emailSent": "Email trimis!",
+    "emailError": "Eroare la trimitere",
+    "invalidData": "Date invalide"
+  },
+  "footer": {
+    "copyright": "Dionix Ride - Toate drepturile rezervate.",
+    "links": {
+      "terms": "Termenii si conditiile",
+      "privacy": "Politica de confidentialitate",
+      "credits": "Site proiectat si realizat de <b>Andrei Paven</b>"
+    }
+  },
+  "jobs": {
+    "title": "APLICARE JOB SOFER",
+
+    "role": {
+      "label": "Titlu rol:",
+      "value": "Șofer Uber / Bolt"
+    },
+
+    "description": {
+      "label": "Rolul dvs",
+      "text": "Căutăm șoferi responsabili și prietenoși pentru a transporta pasageri în siguranță. Program flexibil și câștiguri în funcție de curse."
+    },
+
+    "requirements": {
+      "title": "Cerințe:",
+      "items": {
+        "ageLimit": "Varsta intre 21 si 65 de ani",
+        "license": "Permis categoria B valid",
+        "certificate": "Atestat valid",
+        "car": "Mașină în stare bună",
+        "smartphone": "Smartphone pentru aplicație"
+      }
+    },
+
+    "benefits": {
+      "title": "Beneficii:",
+      "items": {
+        "schedule": "Program flexibil",
+        "earnings": "Câștiguri atractive"
+      }
+    },
+
+    "form": {
+      "title": "Completează formularul de aplicare",
+      "fullName": "Nume complet*",
+      "email": "Email*",
+      "phone": "Telefon*",
+      "uploadCV": "Încarcă CV",
+      "extensionCvError": "Te rog să încarci doar fișiere PDF sau Word!",
+      "agreeTerms": "Sunt de acord cu <b>termenii și condițiile</b>",
+      "submit": "TRIMITE"
+    },
+
+    "cta": {
+      "joinTeam": "Vino în echipa noastră",
+      "beBestDriver": "Devino cel mai bun șofer al nostru"
+    },
+    "emailSent": "Email trimis!",
+    "emailError": "Eroare la trimitere",
+    "invalidData": "Date invalide"
+  }
+}

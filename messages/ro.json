@@ -96,7 +96,7 @@
       "email": "Email*",
       "phone": "Telefon*",
       "uploadCV": "Încarcă CV",
-      "extensionCvError": "Te rog să încarci doar fișiere PDF sau Word!",
+      "extensionCvError": "Te rog să încarci un fișier valid (document sau imagine)!",
       "agreeTerms": "Sunt de acord cu <b>termenii și condițiile</b>",
       "submit": "TRIMITE"
     },

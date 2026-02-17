@@ -6,6 +6,7 @@ import { darkTheme } from "@/theme";
 import { NextIntlClientProvider } from "next-intl";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import AosAnimate from "@/components/Aos/AosAnimate";
 
 export const metadata = {
   title: "Dionix Ride",
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
               <Footer />
             </ThemeProvider>
           </AppRouterCacheProvider>
+          <AosAnimate />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -107,10 +107,19 @@ function Header() {
   return (
     <AppBar
       position="fixed"
-      sx={{ height: "4rem", background: theme.palette.background.default }}
+      sx={{
+        height: "4rem",
+        background: theme.palette.background.default,
+      }}
+      data-aos="fade-down"
       elevation={0}
     >
-      <Container sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Container
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
         <Logo width={"4rem"} height={"4rem"} />
         <Toolbar sx={{ display: { xs: "none", md: "flex" }, gap: "1rem" }}>
           {optionsNav()}

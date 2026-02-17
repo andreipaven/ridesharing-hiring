@@ -17,7 +17,10 @@ function HeroSection() {
       }}
       id={"homeSection"}
     >
-      <Container sx={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+      <Container
+        sx={{ display: "flex", flexDirection: "column", gap: "1rem" }}
+        data-aos={"fade-right"}
+      >
         <Box>
           <Typography variant="h3" color={theme.palette.text.primary}>
             {t.rich("title", {

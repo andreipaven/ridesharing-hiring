@@ -7,6 +7,7 @@ import {
   Container,
   Divider,
   Typography,
+  useMediaQuery,
   useTheme,
 } from "@mui/material";
 import { useTranslations } from "next-intl";
@@ -16,6 +17,7 @@ import { BsHeadset } from "react-icons/bs";
 function AboutSection() {
   const t = useTranslations("about");
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const cards = [
     {
@@ -43,7 +45,13 @@ function AboutSection() {
           flexDirection: { xs: "column-reverse", md: "row" },
         }}
       >
-        <Box flex={1} display={"flex"} gap={"2rem"} flexDirection={"column"}>
+        <Box
+          flex={1}
+          display={"flex"}
+          gap={"2rem"}
+          flexDirection={"column"}
+          // overflow={"hidden"}
+        >
           {cards.map((card) => (
             <Card
               key={card.id}
@@ -57,6 +65,7 @@ function AboutSection() {
                 flexDirection: "column",
               }}
               elevation={2}
+              data-aos={isMobile ? "fade-up" : "fade-right"}
             >
               {card.icon}
               <Typography
@@ -83,8 +92,9 @@ function AboutSection() {
           gap={"2rem"}
           flexDirection={"column"}
           justifyContent={"center"}
+          overflow={"hidden"}
         >
-          <Box>
+          <Box data-aos={isMobile ? "fade-up" : "fade-left"}>
             <Typography variant={"h4"}>{t("aboutUs.title")}</Typography>
             <Divider
               sx={{
@@ -97,7 +107,7 @@ function AboutSection() {
             />
             <Typography component={"p"}>{t("aboutUs.description")}</Typography>
           </Box>
-          <Box>
+          <Box data-aos={isMobile ? "fade-up" : "fade-left"}>
             <Typography variant={"h4"}>{t("whyUs.title")}</Typography>
             <Divider
               sx={{

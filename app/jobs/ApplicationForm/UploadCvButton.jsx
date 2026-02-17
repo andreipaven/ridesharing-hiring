@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import CustomTextField from "@/components/Inputs/CustomTextField";
 import CustomButton from "@/components/Buttons/CustomButton";
 
-function UploadCvButton({ onFileSelect }) {
+function UploadCvButton({ onFileSelect, ...rest }) {
   const theme = useTheme();
   const t = useTranslations("jobs");
   const fileInputRef = useRef(null);
@@ -24,6 +24,10 @@ function UploadCvButton({ onFileSelect }) {
         "application/pdf",
         "application/msword",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "image/jpeg",
+        "image/png",
+        "image/bmp",
+        "image/webp",
       ];
       if (!allowedTypes.includes(file.type)) {
         alert(t("form.extensionCvError"));
@@ -42,7 +46,7 @@ function UploadCvButton({ onFileSelect }) {
         ref={fileInputRef}
         style={{ display: "none" }}
         onChange={handleChange}
-        accept=".pdf, .doc, .docx"
+        accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
       />
 
       <CustomButton
@@ -55,6 +59,7 @@ function UploadCvButton({ onFileSelect }) {
         padding={".5rem 2rem"}
         onClick={handleClick}
         hoverBackgroundColor={theme.palette.action.hover}
+        {...rest}
       />
     </div>
   );

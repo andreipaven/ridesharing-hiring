@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Box, Container, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Container,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useTranslations } from "next-intl";
 import CustomTextField from "@/components/Inputs/CustomTextField";
 import CustomButton from "@/components/Buttons/CustomButton";
@@ -17,6 +23,8 @@ import { toast, Toaster } from "sonner";
 function ContactForm() {
   const t = useTranslations("contact");
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
   const [fetchLoading, setFetchLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -106,7 +114,11 @@ function ContactForm() {
         }}
       />
       <Container>
-        <Typography variant={"h4"} color={theme.palette.text.primary}>
+        <Typography
+          variant={"h4"}
+          color={theme.palette.text.primary}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           {t("contactForm.title")}
         </Typography>
         <Box
@@ -124,7 +136,7 @@ function ContactForm() {
               flex: 1,
             }}
           >
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography color={theme.palette.text.primary}>
                 {t("contactForm.labels.fullName")}
               </Typography>
@@ -137,7 +149,7 @@ function ContactForm() {
                 value={formData.name}
               />
             </Box>
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography color={theme.palette.text.primary}>
                 {t("contactForm.labels.email")}
               </Typography>
@@ -150,7 +162,7 @@ function ContactForm() {
                 value={formData.email}
               />
             </Box>
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography color={theme.palette.text.primary}>
                 {t("contactForm.labels.message")}
               </Typography>
@@ -186,13 +198,18 @@ function ContactForm() {
                   ""
                 )
               }
+              data-aos={isMobile ? "fade-up" : "fade-right"}
             />
           </Box>
+          {/*right box*/}
           <Box
             sx={{
               flex: 1,
               display: "flex",
               height: "auto",
+              overflow: "hidden",
+              padding: "1rem",
+              margin: "-1rem",
             }}
           >
             <Box
@@ -209,14 +226,20 @@ function ContactForm() {
                 padding: "2rem",
                 flex: 1,
               }}
+              data-aos={isMobile ? "fade-up" : "fade-left"}
             >
-              <Typography color={theme.palette.text.primary} variant={"h4"}>
+              <Typography
+                color={theme.palette.text.primary}
+                variant={"h4"}
+                data-aos={isMobile ? "fade-up" : "fade-left"}
+              >
                 {t("contactForm.contactInfoTitle")}
               </Typography>
               {contactInfoOptions.map((item) => (
                 <Box
                   key={item.label}
                   sx={{ display: "flex", gap: ".5rem", alignItems: "center" }}
+                  data-aos={isMobile ? "fade-up" : "fade-left"}
                 >
                   {item.icon}
                   <Typography color={theme.palette.text.primary}>
@@ -224,7 +247,10 @@ function ContactForm() {
                   </Typography>
                 </Box>
               ))}
-              <Box sx={{ display: "flex", gap: "1rem" }}>
+              <Box
+                sx={{ display: "flex", gap: "1rem" }}
+                data-aos={isMobile ? "fade-up" : "fade-left"}
+              >
                 <Box sx={iconStyle}>
                   <FaInstagram
                     size="1.5rem"

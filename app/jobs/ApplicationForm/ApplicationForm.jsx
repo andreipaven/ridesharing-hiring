@@ -1,17 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
-import { Box, Checkbox, Container, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  Container,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useTranslations } from "next-intl";
 import CustomTextField from "@/components/Inputs/CustomTextField";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import UploadCvButton from "@/app/jobs/ApplicationForm/UploadCvButton";
 import CustomButton from "@/components/Buttons/CustomButton";
-import GroupsIcon from "@mui/icons-material/Groups";
 import { toast, Toaster } from "sonner";
+import Lottie from "lottie-react";
+import loadingLottieEmail from "@/public/Lotties/Insider-loading.json";
+import Logo from "@/components/Logo/Logo";
+
 function ApplicationForm() {
   const t = useTranslations("jobs");
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [fetchLoading, setFetchLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -120,7 +131,11 @@ function ApplicationForm() {
         }}
       />
       <Container>
-        <Typography mb={"1rem"} variant={"h4"}>
+        <Typography
+          mb={"1rem"}
+          variant={"h4"}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           {t("form.title")}
         </Typography>
         <Box
@@ -128,6 +143,9 @@ function ApplicationForm() {
             display: "flex",
             gap: "2rem",
             flexDirection: { xs: "column", md: "row" },
+            overflow: "hidden",
+            padding: "1rem",
+            margin: "-1rem",
           }}
         >
           <Box
@@ -138,7 +156,7 @@ function ApplicationForm() {
               flex: 1,
             }}
           >
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography>{t("form.fullName")}</Typography>
               <CustomTextField
                 height={"2.5rem"}
@@ -149,7 +167,7 @@ function ApplicationForm() {
                 onChange={handleChange}
               />
             </Box>
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography>{t("form.email")}</Typography>
               <CustomTextField
                 height={"2.5rem"}
@@ -160,7 +178,7 @@ function ApplicationForm() {
                 onChange={handleChange}
               />
             </Box>
-            <Box>
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
               <Typography>{t("form.phone")}</Typography>
               <CustomTextField
                 height={"2.5rem"}
@@ -173,8 +191,14 @@ function ApplicationForm() {
               />
             </Box>
 
-            <UploadCvButton onFileSelect={handleFileSelect} />
-            <Box sx={{ display: "flex", alignItems: "center" }}>
+            <UploadCvButton
+              onFileSelect={handleFileSelect}
+              data-aos={isMobile ? "fade-up" : "fade-right"}
+            />
+            <Box
+              sx={{ display: "flex", alignItems: "center" }}
+              data-aos={isMobile ? "fade-up" : "fade-right"}
+            >
               <Checkbox
                 sx={{ ml: "-.5rem" }}
                 checked={formData.terms}
@@ -199,7 +223,8 @@ function ApplicationForm() {
               </Typography>
             </Box>
             <CustomButton
-              title={t("form.submit")}
+              data-aos={isMobile ? "fade-up" : "fade-right"}
+              title={!fetchLoading && t("form.submit")}
               height="2.5rem"
               fullWidth
               borderRadius=".5rem"
@@ -208,6 +233,18 @@ function ApplicationForm() {
               padding={".5rem 2rem"}
               hoverBackgroundColor={theme.palette.action.hover}
               onClick={handleSubmitApplication}
+              maxHeight={"2.5rem"}
+              iconCenter={
+                fetchLoading ? (
+                  <Lottie
+                    animationData={loadingLottieEmail}
+                    loop
+                    style={{ width: "6rem", height: "6rem" }}
+                  />
+                ) : (
+                  ""
+                )
+              }
             />
           </Box>
           {/*right box*/}
@@ -221,21 +258,8 @@ function ApplicationForm() {
               alignItems: "center",
             }}
           >
-            <Box
-              sx={{
-                backgroundColor: theme.palette.primary.main,
-                borderRadius: "100rem",
-                display: "flex",
-                width: "10rem",
-                height: "10rem",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <GroupsIcon
-                sx={{ fontSize: "6rem" }}
-                color={theme.palette.primary.contrastText}
-              />
+            <Box data-aos={isMobile ? "fade-up" : "fade-left"}>
+              <Logo width={"8rem"} height={"8rem"} />
             </Box>
             <Box
               sx={{
@@ -243,6 +267,7 @@ function ApplicationForm() {
                 alignItems: "center",
                 justifyContent: "center",
               }}
+              data-aos={isMobile ? "fade-up" : "fade-left"}
             >
               <Typography
                 textAlign={"center"}
@@ -259,6 +284,7 @@ function ApplicationForm() {
                 alignItems: "center",
                 justifyContent: "center",
               }}
+              data-aos={isMobile ? "fade-up" : "fade-left"}
             >
               <Typography
                 textAlign={"center"}
@@ -278,6 +304,7 @@ function ApplicationForm() {
                 justifyContent: "center",
                 alignItems: "center",
               }}
+              data-aos={isMobile ? "fade-up" : "fade-left"}
             >
               <EmojiEventsIcon
                 sx={{ fontSize: "6rem" }}

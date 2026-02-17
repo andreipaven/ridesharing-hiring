@@ -1,12 +1,19 @@
 "use client";
 
 import React from "react";
-import { Box, Container, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Container,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useTranslations } from "next-intl";
 
 function JobDescription() {
   const t = useTranslations("jobs");
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
     <Box
@@ -20,18 +27,31 @@ function JobDescription() {
       <Container
         sx={{ display: "flex", flexDirection: "column", gap: ".5rem" }}
       >
-        <Typography variant={"h3"} sx={{ textAlign: "center" }}>
+        <Typography
+          variant={"h3"}
+          sx={{ textAlign: "center" }}
+          data-aos={"zoom-in"}
+        >
           {t("title")}
         </Typography>
-        <Box sx={{ display: "flex", gap: ".5rem" }}>
+        <Box
+          sx={{ display: "flex", gap: ".5rem" }}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           <Typography fontWeight={"bold"}>{t("role.label")}</Typography>
           <Typography>{t("role.value")}</Typography>
         </Box>
-        <Box sx={{ display: "flex", flexDirection: "column" }}>
+        <Box
+          sx={{ display: "flex", flexDirection: "column" }}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           <Typography fontWeight={"bold"}>{t("description.label")}</Typography>
           <Typography>{t("description.text")}</Typography>
         </Box>
-        <Box sx={{ display: "flex", flexDirection: "column" }}>
+        <Box
+          sx={{ display: "flex", flexDirection: "column" }}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           <Typography fontWeight={"bold"}>{t("requirements.title")}</Typography>
           <ul style={{ margin: 0 }}>
             <li>
@@ -51,7 +71,10 @@ function JobDescription() {
             </li>
           </ul>
         </Box>
-        <Box sx={{ display: "flex", flexDirection: "column" }}>
+        <Box
+          sx={{ display: "flex", flexDirection: "column" }}
+          data-aos={isMobile ? "fade-up" : "fade-right"}
+        >
           <Typography fontWeight={"bold"}>{t("benefits.title")}</Typography>
           <ul style={{ margin: 0 }}>
             <li>

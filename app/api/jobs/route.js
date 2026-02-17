@@ -16,9 +16,9 @@ export async function POST(req) {
     html: templateEmail,
     attachments: [
       {
-        filename: cv.name, // Name of the attachment
-        content: cv.data, // Content of the attachment (Base64 or Buffer)
-        contentType: cv.type, // MIME type of the attachment (e.g., 'application/pdf', 'image/jpeg')
+        filename: cv.name,
+        content: Buffer.from(cv.data, "base64"),
+        contentType: cv.type,
       },
     ],
   };

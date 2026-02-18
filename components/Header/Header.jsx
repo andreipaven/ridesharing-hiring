@@ -15,6 +15,7 @@ import Logo from "@/components/Logo/Logo";
 import Link from "next/link";
 import MenuIcon from "@mui/icons-material/Menu";
 import { usePathname, useRouter } from "next/navigation";
+import Image from "next/image";
 
 function Header() {
   const t = useTranslations("header");

@@ -5,10 +5,10 @@ import ContactForm from "@/components/pages/Contact/ContactForm";
 
 export default function Home() {
   return (
-    <Box component={"div"}>
+    <>
       <HeroSection />
       <AboutSection />
       <ContactForm />
-    </Box>
+    </>
   );
 }

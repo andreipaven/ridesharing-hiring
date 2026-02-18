@@ -4,7 +4,6 @@ import React, { useRef, useState } from "react";
 
 import { useTheme } from "@mui/material";
 import { useTranslations } from "next-intl";
-import CustomTextField from "@/components/Inputs/CustomTextField";
 import CustomButton from "@/components/Buttons/CustomButton";
 
 function UploadCvButton({ onFileSelect, ...rest }) {

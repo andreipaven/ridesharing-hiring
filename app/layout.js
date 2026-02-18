@@ -7,6 +7,9 @@ import { NextIntlClientProvider } from "next-intl";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import AosAnimate from "@/components/Aos/AosAnimate";
+import Logo from "@/components/Logo/Logo";
+import React from "react";
+import Image from "next/image";
 
 export const metadata = {
   title: "Dionix Ride",
@@ -17,6 +20,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <p style={{ position: "absolute", top: 0, left: 0, zIndex: -999 }}>
+          test
+        </p>
         <NextIntlClientProvider>
           <AppRouterCacheProvider options={{ enableCssLayer: true }}>
             <ThemeProvider theme={darkTheme}>

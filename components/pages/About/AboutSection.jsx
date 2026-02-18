@@ -63,8 +63,8 @@ function AboutSection() {
                 justifyContent: "center",
                 alignItems: "center",
                 flexDirection: "column",
+                boxShadow: theme.shadows[2],
               }}
-              elevation={2}
               data-aos={isMobile ? "fade-up" : "fade-right"}
             >
               {card.icon}

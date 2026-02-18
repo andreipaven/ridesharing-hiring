@@ -19,7 +19,8 @@ import { FaFacebook } from "react-icons/fa";
 import Lottie from "lottie-react";
 import loadingLottieEmail from "../../../public/Lotties/Insider-loading.json";
 import { toast, Toaster } from "sonner";
-
+import Link from "next/link";
+import { IoLogoWhatsapp } from "react-icons/io";
 function ContactForm() {
   const t = useTranslations("contact");
   const theme = useTheme();
@@ -39,7 +40,7 @@ function ContactForm() {
     },
     {
       icon: <MdEmail color={theme.palette.text.primary} />,
-      label: "contact@yahoo.com",
+      label: "dionixride@yahoo.com",
     },
     {
       icon: <FaLocationDot color={theme.palette.text.primary} />,
@@ -175,31 +176,33 @@ function ContactForm() {
                 value={formData.message}
               />
             </Box>
-            <CustomButton
-              title={!fetchLoading && t("contactForm.button")}
-              backgroundColor={theme.palette.primary.main}
-              color={theme.palette.text.primary}
-              padding={"0.5rem 2rem"}
-              borderRadius={".5rem"}
-              hoverBackgroundColor={theme.palette.action.hover}
-              onClick={async () => {
-                await handleSubmitEmail();
-              }}
-              maxHeight={"2.5rem"}
-              disabled={fetchLoading}
-              iconCenter={
-                fetchLoading ? (
-                  <Lottie
-                    animationData={loadingLottieEmail}
-                    loop
-                    style={{ width: "6rem", height: "6rem" }}
-                  />
-                ) : (
-                  ""
-                )
-              }
-              data-aos={isMobile ? "fade-up" : "fade-right"}
-            />
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
+              <CustomButton
+                title={!fetchLoading && t("contactForm.button")}
+                backgroundColor={theme.palette.primary.main}
+                color={theme.palette.text.primary}
+                padding={"0.5rem 2rem"}
+                borderRadius={".5rem"}
+                hoverBackgroundColor={theme.palette.action.hover}
+                onClick={async () => {
+                  await handleSubmitEmail();
+                }}
+                fullWidth
+                maxHeight={"2.5rem"}
+                disabled={fetchLoading}
+                iconCenter={
+                  fetchLoading ? (
+                    <Lottie
+                      animationData={loadingLottieEmail}
+                      loop
+                      style={{ width: "6rem", height: "6rem" }}
+                    />
+                  ) : (
+                    ""
+                  )
+                }
+              />
+            </Box>
           </Box>
           {/*right box*/}
           <Box
@@ -251,20 +254,39 @@ function ContactForm() {
                 sx={{ display: "flex", gap: "1rem" }}
                 data-aos={isMobile ? "fade-up" : "fade-left"}
               >
-                <Box sx={iconStyle}>
-                  <FaInstagram
-                    size="1.5rem"
-                    color={theme.palette.text.primary}
-                  />
-                </Box>
-                <Box sx={iconStyle}>
-                  <FaFacebook
-                    size="1.5rem"
-                    color={theme.palette.text.primary}
-                  />
-                </Box>
-                <Box sx={iconStyle}>
+                {/*<Box sx={iconStyle}>*/}
+                {/*  <FaInstagram*/}
+                {/*    size="1.5rem"*/}
+                {/*    color={theme.palette.text.primary}*/}
+                {/*  />*/}
+                {/*</Box>*/}
+                {/*<Box sx={iconStyle}>*/}
+                {/*  <FaFacebook*/}
+                {/*    size="1.5rem"*/}
+                {/*    color={theme.palette.text.primary}*/}
+                {/*  />*/}
+                {/*</Box>*/}
+                <Box
+                  component={Link}
+                  href={"https://www.tiktok.com/@dionixridesrl"}
+                  sx={iconStyle}
+                >
                   <FaTiktok size="1.5rem" color={theme.palette.text.primary} />
+                </Box>
+                <Box
+                  component={Link}
+                  href={"https://wa.me/40770908789"}
+                  target={"_blank"}
+                  sx={{
+                    "&:hover": { scale: 1.2 },
+                    transition: "scale 0.1s ease",
+                  }}
+                  aria-label={"Linkedin"}
+                >
+                  <IoLogoWhatsapp
+                    size={"1.5rem"}
+                    color={theme.palette.text.primary}
+                  />
                 </Box>
               </Box>
             </Box>

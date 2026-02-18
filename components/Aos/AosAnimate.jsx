@@ -9,6 +9,7 @@ export default function AosAnimate() {
     AOS.init({
       duration: 500,
       easing: "ease-out",
+      offset: 20,
     });
   }, []);
 

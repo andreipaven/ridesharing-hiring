@@ -54,14 +54,17 @@ function Footer() {
         >
           {t.rich("links.credits", {
             b: (chunks) => (
-              <span
+              <a
                 style={{
                   color: theme.palette.primary.main,
                   fontWeight: "bold",
+                  textDecoration: "none",
                 }}
+                href={"https://andreipaven.com/"}
+                target={"_blank"}
               >
                 {chunks}
-              </span>
+              </a>
             ),
           })}
         </Typography>

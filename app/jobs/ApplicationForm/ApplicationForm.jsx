@@ -222,30 +222,32 @@ function ApplicationForm() {
                 })}
               </Typography>
             </Box>
-            <CustomButton
-              data-aos={isMobile ? "fade-up" : "fade-right"}
-              title={!fetchLoading && t("form.submit")}
-              height="2.5rem"
-              fullWidth
-              borderRadius=".5rem"
-              backgroundColor={theme.palette.primary.main}
-              color={theme.palette.primary.contrastText}
-              padding={".5rem 2rem"}
-              hoverBackgroundColor={theme.palette.action.hover}
-              onClick={handleSubmitApplication}
-              maxHeight={"2.5rem"}
-              iconCenter={
-                fetchLoading ? (
-                  <Lottie
-                    animationData={loadingLottieEmail}
-                    loop
-                    style={{ width: "6rem", height: "6rem" }}
-                  />
-                ) : (
-                  ""
-                )
-              }
-            />
+            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
+              <CustomButton
+                data-aos={isMobile ? "fade-up" : "fade-right"}
+                title={!fetchLoading && t("form.submit")}
+                height="2.5rem"
+                fullWidth
+                borderRadius=".5rem"
+                backgroundColor={theme.palette.primary.main}
+                color={theme.palette.primary.contrastText}
+                padding={".5rem 2rem"}
+                hoverBackgroundColor={theme.palette.action.hover}
+                onClick={handleSubmitApplication}
+                maxHeight={"2.5rem"}
+                iconCenter={
+                  fetchLoading ? (
+                    <Lottie
+                      animationData={loadingLottieEmail}
+                      loop
+                      style={{ width: "6rem", height: "6rem" }}
+                    />
+                  ) : (
+                    ""
+                  )
+                }
+              />
+            </Box>
           </Box>
           {/*right box*/}
           <Box

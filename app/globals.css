@@ -1,10 +1,86 @@
-*{
-    font-family: 'Montserrat', sans-serif;
-    box-sizing: border-box;
+* {
+  box-sizing: border-box;
 }
 
-body{
-    padding:0;
-    margin:0;
+html {
+  scroll-behavior: smooth;
+  background: #080a0d;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  min-width: 320px;
+  color: #fcfffc;
+  background:
+    linear-gradient(180deg, rgba(54, 240, 194, 0.06), transparent 28rem),
+    #080a0d;
+  font-family:
+    Montserrat,
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  overflow: hidden;
+}
+
+[id$="Section"] {
+  scroll-margin-top: 5rem;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+::selection {
+  color: #061018;
+  background: #36f0c2;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(54, 240, 194, 0.62);
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+.MuiInputBase-input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 

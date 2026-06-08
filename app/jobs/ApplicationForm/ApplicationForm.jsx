@@ -3,8 +3,11 @@
 import React, { useState } from "react";
 import {
   Box,
+  Card,
   Checkbox,
   Container,
+  FormControlLabel,
+  Stack,
   Typography,
   useMediaQuery,
   useTheme,
@@ -18,6 +21,7 @@ import { toast, Toaster } from "sonner";
 import Lottie from "lottie-react";
 import loadingLottieEmail from "@/public/Lotties/Insider-loading.json";
 import Logo from "@/components/Logo/Logo";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 function ApplicationForm() {
   const t = useTranslations("jobs");
@@ -43,6 +47,9 @@ function ApplicationForm() {
       return false;
     }
     if (formData.cv === null) {
+      return false;
+    }
+    if (!formData.terms) {
       return false;
     }
 
@@ -115,9 +122,9 @@ function ApplicationForm() {
   return (
     <Box
       sx={{
-        background: theme.palette.background.default,
-        paddingTop: "0rem",
-        paddingBottom: "2rem",
+        background:
+          "linear-gradient(180deg, #080A0D 0%, #0D1116 55%, #080A0D 100%)",
+        py: { xs: 5, md: 8 },
         color: theme.palette.text.primary,
       }}
     >
@@ -130,111 +137,149 @@ function ApplicationForm() {
           },
         }}
       />
-      <Container>
-        <Typography
-          mb={"1rem"}
-          variant={"h4"}
-          data-aos={isMobile ? "fade-up" : "fade-right"}
-        >
-          {t("form.title")}
-        </Typography>
+      <Container sx={{ maxWidth: "68rem" }}>
         <Box
           sx={{
-            display: "flex",
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1.08fr .92fr" },
             gap: "2rem",
-            flexDirection: { xs: "column", md: "row" },
-            overflow: "hidden",
-            padding: "1rem",
-            margin: "-1rem",
+            alignItems: "stretch",
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              gap: "1rem",
-              flexDirection: "column",
-              flex: 1,
+          <Card
+            component="form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSubmitApplication();
             }}
+            sx={{
+              p: { xs: 2.5, md: 4 },
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(145deg, rgba(252, 255, 252, 0.1), rgba(252, 255, 252, 0.035))",
+              boxShadow: theme.shadows[4],
+            }}
+            data-aos={isMobile ? "fade-up" : "fade-right"}
           >
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography>{t("form.fullName")}</Typography>
-              <CustomTextField
-                height={"2.5rem"}
-                fullWidth
-                name={"name"}
-                borderRadius={".5rem"}
-                value={formData.name}
-                onChange={handleChange}
-              />
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography>{t("form.email")}</Typography>
-              <CustomTextField
-                height={"2.5rem"}
-                fullWidth
-                name={"email"}
-                borderRadius={".5rem"}
-                value={formData.email}
-                onChange={handleChange}
-              />
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography>{t("form.phone")}</Typography>
-              <CustomTextField
-                height={"2.5rem"}
-                fullWidth
-                name={"phone"}
-                borderRadius={".5rem"}
-                value={formData.phone}
-                onChange={handleChange}
-                type={"number"}
-              />
-            </Box>
+            <Stack gap={2.25}>
+              <Box>
+                <Typography variant={"h3"}>{t("form.title")}</Typography>
+              </Box>
 
-            <UploadCvButton
-              onFileSelect={handleFileSelect}
-              data-aos={isMobile ? "fade-up" : "fade-right"}
-            />
-            <Box
-              sx={{ display: "flex", alignItems: "center" }}
-              data-aos={isMobile ? "fade-up" : "fade-right"}
-            >
-              <Checkbox
-                sx={{ ml: "-.5rem" }}
-                checked={formData.terms}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, terms: e.target.checked }))
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="application-name"
+                  fontWeight={800}
+                >
+                  {t("form.fullName")}
+                </Typography>
+                <CustomTextField
+                  id="application-name"
+                  height={"3rem"}
+                  fullWidth
+                  name={"name"}
+                  value={formData.name}
+                  onChange={handleChange}
+                  autoComplete="name"
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="application-email"
+                  fontWeight={800}
+                >
+                  {t("form.email")}
+                </Typography>
+                <CustomTextField
+                  id="application-email"
+                  height={"3rem"}
+                  fullWidth
+                  name={"email"}
+                  value={formData.email}
+                  onChange={handleChange}
+                  type="email"
+                  autoComplete="email"
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="application-phone"
+                  fontWeight={800}
+                >
+                  {t("form.phone")}
+                </Typography>
+                <CustomTextField
+                  id="application-phone"
+                  height={"3rem"}
+                  fullWidth
+                  name={"phone"}
+                  value={formData.phone}
+                  onChange={handleChange}
+                  type={"tel"}
+                  autoComplete="tel"
+                  inputMode="numeric"
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
+
+              <UploadCvButton
+                fileName={formData.cv?.name || ""}
+                onFileSelect={handleFileSelect}
+              />
+
+              <FormControlLabel
+                sx={{ alignItems: "flex-start", m: 0 }}
+                control={
+                  <Checkbox
+                    checked={formData.terms}
+                    required
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        terms: e.target.checked,
+                      }))
+                    }
+                    sx={{ p: 0.5, mr: 0.75 }}
+                  />
+                }
+                label={
+                  <Typography sx={{ pt: 0.35 }}>
+                    {t.rich("form.agreeTerms", {
+                      b: (chunks) => (
+                        <a
+                          href={"/terms"}
+                          style={{
+                            color: theme.palette.primary.main,
+                            textDecoration: "none",
+                          }}
+                        >
+                          {chunks}
+                        </a>
+                      ),
+                    })}
+                  </Typography>
                 }
               />
-              <Typography>
-                {t.rich("form.agreeTerms", {
-                  b: (chunks) => (
-                    <a
-                      href={"/terms"}
-                      style={{
-                        color: theme.palette.primary.main,
-                        textDecoration: "none",
-                      }}
-                    >
-                      {chunks}
-                    </a>
-                  ),
-                })}
-              </Typography>
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
+
               <CustomButton
-                data-aos={isMobile ? "fade-up" : "fade-right"}
+                type="submit"
                 title={!fetchLoading && t("form.submit")}
-                height="2.5rem"
                 fullWidth
-                borderRadius=".5rem"
+                borderRadius="999px"
                 backgroundColor={theme.palette.primary.main}
-                color={theme.palette.primary.contrastText}
-                padding={".5rem 2rem"}
+                color={theme.palette.secondary.contrastText}
+                padding={".75rem 2rem"}
                 hoverBackgroundColor={theme.palette.action.hover}
-                onClick={handleSubmitApplication}
-                maxHeight={"2.5rem"}
+                maxHeight={"3rem"}
+                disabled={fetchLoading}
                 iconCenter={
                   fetchLoading ? (
                     <Lottie
@@ -247,73 +292,81 @@ function ApplicationForm() {
                   )
                 }
               />
-            </Box>
-          </Box>
-          {/*right box*/}
-          <Box
-            sx={{
-              flex: 1,
-              display: "grid",
-              gap: "1rem",
-              gridTemplateColumns: "1fr 1fr",
-              justifyItems: "center",
-              alignItems: "center",
-            }}
-          >
-            <Box data-aos={isMobile ? "fade-up" : "fade-left"}>
-              <Logo width={"8rem"} height={"8rem"} />
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-              data-aos={isMobile ? "fade-up" : "fade-left"}
-            >
-              <Typography
-                textAlign={"center"}
-                variant={"h5"}
-                fontWeight={"bold"}
-              >
-                {t("cta.joinTeam")}
-              </Typography>
-            </Box>
+            </Stack>
+          </Card>
 
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-              data-aos={isMobile ? "fade-up" : "fade-left"}
-            >
-              <Typography
-                textAlign={"center"}
-                variant={"h5"}
-                fontWeight={"bold"}
+          <Card
+            sx={{
+              p: { xs: 2.5, md: 4 },
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(160deg, rgba(54, 240, 194, 0.15), rgba(67, 181, 255, 0.08) 52%, rgba(252, 255, 252, 0.04))",
+              boxShadow: theme.shadows[3],
+              display: "flex",
+            }}
+            data-aos={isMobile ? "fade-up" : "fade-left"}
+          >
+            <Stack gap={3} justifyContent="space-between" width="100%">
+              <Box
+                sx={{
+                  width: "7rem",
+                  height: "5rem",
+                  display: "inline-flex",
+                }}
               >
-                {t("cta.beBestDriver")}
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                backgroundColor: theme.palette.primary.main,
-                borderRadius: "100rem",
-                width: "10rem",
-                height: "10rem",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-              data-aos={isMobile ? "fade-up" : "fade-left"}
-            >
-              <EmojiEventsIcon
-                sx={{ fontSize: "6rem" }}
-                color={theme.palette.primary.contrastText}
-              />
-            </Box>
-          </Box>
+                <Logo width="100%" height="100%" />
+              </Box>
+
+              <Box>
+                <Typography variant="h2">{t("cta.joinTeam")}</Typography>
+                <Typography color={theme.palette.text.secondary} sx={{ mt: 1.5 }}>
+                  {t("cta.beBestDriver")}
+                </Typography>
+              </Box>
+
+              <Stack gap={1.25}>
+                {[t("benefits.items.schedule"), t("benefits.items.earnings")].map(
+                  (benefit) => (
+                    <Stack
+                      key={benefit}
+                      direction="row"
+                      gap={1.25}
+                      alignItems="center"
+                      sx={{
+                        p: 1.5,
+                        borderRadius: "1rem",
+                        backgroundColor: "rgba(8, 10, 13, 0.48)",
+                        border: `1px solid ${theme.palette.divider}`,
+                      }}
+                    >
+                      <CheckCircleOutlineIcon
+                        sx={{ color: theme.palette.primary.main }}
+                      />
+                      <Typography fontWeight={800}>{benefit}</Typography>
+                    </Stack>
+                  ),
+                )}
+              </Stack>
+
+              <Box
+                sx={{
+                  alignSelf: "flex-start",
+                  width: 96,
+                  height: 96,
+                  borderRadius: "50%",
+                  display: "grid",
+                  placeItems: "center",
+                  background:
+                    "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
+                  boxShadow: "0 18px 50px rgba(54, 240, 194, 0.24)",
+                }}
+              >
+                <EmojiEventsIcon
+                  sx={{ fontSize: "3.75rem", color: theme.palette.secondary.contrastText }}
+                />
+              </Box>
+            </Stack>
+          </Card>
         </Box>
       </Container>
     </Box>

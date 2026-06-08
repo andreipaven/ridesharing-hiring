@@ -10,7 +10,6 @@ const CustomTextField = ({
   type,
   size,
   onChange,
-
   backgroundColor,
   ...rest
 }) => {

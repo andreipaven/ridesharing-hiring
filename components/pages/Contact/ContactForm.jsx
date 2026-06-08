@@ -3,7 +3,10 @@
 import React, { useState } from "react";
 import {
   Box,
+  Card,
   Container,
+  IconButton,
+  Stack,
   Typography,
   useMediaQuery,
   useTheme,
@@ -12,10 +15,9 @@ import { useTranslations } from "next-intl";
 import CustomTextField from "@/components/Inputs/CustomTextField";
 import CustomButton from "@/components/Buttons/CustomButton";
 import { FaLocationDot } from "react-icons/fa6";
-import { FaInstagram, FaPhoneAlt } from "react-icons/fa";
+import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FaTiktok } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
 import Lottie from "lottie-react";
 import loadingLottieEmail from "../../../public/Lotties/Insider-loading.json";
 import { toast, Toaster } from "sonner";
@@ -47,14 +49,6 @@ function ContactForm() {
       label: "location",
     },
   ];
-  const iconStyle = {
-    transition: "transform 0.2s ease",
-    cursor: "pointer",
-    "&:hover": {
-      transform: "scale(1.2)",
-    },
-  };
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -99,9 +93,9 @@ function ContactForm() {
   return (
     <Box
       sx={{
-        background: theme.palette.background.default,
-        paddingTop: "2rem",
-        paddingBottom: "2rem",
+        background:
+          "radial-gradient(circle at 18% 18%, rgba(54, 240, 194, 0.12), transparent 24rem), #080A0D",
+        py: { xs: 6, md: 10 },
       }}
       id={"contactSection"}
     >
@@ -115,80 +109,114 @@ function ContactForm() {
         }}
       />
       <Container>
-        <Typography
-          variant={"h4"}
-          color={theme.palette.text.primary}
-          data-aos={isMobile ? "fade-up" : "fade-right"}
-        >
-          {t("contactForm.title")}
-        </Typography>
         <Box
           sx={{
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            gap: "2rem",
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+            gap: { xs: 3, md: 4 },
+            alignItems: "stretch",
+            maxWidth: "68rem",
+            mx: "auto",
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              gap: "1rem",
-              flexDirection: "column",
-              flex: 1,
+          <Card
+            component="form"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              await handleSubmitEmail();
             }}
+            sx={{
+              p: { xs: 2.5, md: 4 },
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(145deg, rgba(252, 255, 252, 0.1), rgba(252, 255, 252, 0.035))",
+              boxShadow: theme.shadows[4],
+              height: "100%",
+            }}
+            data-aos={isMobile ? "fade-up" : "fade-right"}
           >
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography color={theme.palette.text.primary}>
-                {t("contactForm.labels.fullName")}
-              </Typography>
-              <CustomTextField
-                name={"name"}
-                height={"2.5rem"}
-                fullWidth
-                type={"text"}
-                onChange={handleChange}
-                value={formData.name}
-              />
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography color={theme.palette.text.primary}>
-                {t("contactForm.labels.email")}
-              </Typography>
-              <CustomTextField
-                name={"email"}
-                height={"2.5rem"}
-                fullWidth
-                type={"email"}
-                onChange={handleChange}
-                value={formData.email}
-              />
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
-              <Typography color={theme.palette.text.primary}>
-                {t("contactForm.labels.message")}
-              </Typography>
-              <CustomTextField
-                multiline
-                rows={3}
-                fullWidth
-                name={"message"}
-                onChange={handleChange}
-                value={formData.message}
-              />
-            </Box>
-            <Box data-aos={isMobile ? "fade-up" : "fade-right"}>
+            <Stack gap={2.25}>
+              <Box>
+                <Typography variant={"h2"} color={theme.palette.text.primary}>
+                  {t("contactForm.title")}
+                </Typography>
+              </Box>
+
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="contact-name"
+                  color={theme.palette.text.primary}
+                  fontWeight={800}
+                >
+                  {t("contactForm.labels.fullName")}
+                </Typography>
+                <CustomTextField
+                  id="contact-name"
+                  name={"name"}
+                  height={"3rem"}
+                  fullWidth
+                  type={"text"}
+                  onChange={handleChange}
+                  value={formData.name}
+                  autoComplete="name"
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="contact-email"
+                  color={theme.palette.text.primary}
+                  fontWeight={800}
+                >
+                  {t("contactForm.labels.email")}
+                </Typography>
+                <CustomTextField
+                  id="contact-email"
+                  name={"email"}
+                  height={"3rem"}
+                  fullWidth
+                  type={"email"}
+                  onChange={handleChange}
+                  value={formData.email}
+                  autoComplete="email"
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
+              <Box>
+                <Typography
+                  component="label"
+                  htmlFor="contact-message"
+                  color={theme.palette.text.primary}
+                  fontWeight={800}
+                >
+                  {t("contactForm.labels.message")}
+                </Typography>
+                <CustomTextField
+                  id="contact-message"
+                  multiline
+                  rows={4}
+                  fullWidth
+                  name={"message"}
+                  onChange={handleChange}
+                  value={formData.message}
+                  required
+                  sx={{ mt: 0.75 }}
+                />
+              </Box>
               <CustomButton
+                type="submit"
                 title={!fetchLoading && t("contactForm.button")}
                 backgroundColor={theme.palette.primary.main}
-                color={theme.palette.text.primary}
-                padding={"0.5rem 2rem"}
-                borderRadius={".5rem"}
+                color={theme.palette.secondary.contrastText}
+                padding={"0.75rem 2rem"}
+                borderRadius={"999px"}
                 hoverBackgroundColor={theme.palette.action.hover}
-                onClick={async () => {
-                  await handleSubmitEmail();
-                }}
                 fullWidth
-                maxHeight={"2.5rem"}
+                maxHeight={"3rem"}
                 disabled={fetchLoading}
                 iconCenter={
                   fetchLoading ? (
@@ -202,95 +230,97 @@ function ContactForm() {
                   )
                 }
               />
-            </Box>
-          </Box>
-          {/*right box*/}
-          <Box
+            </Stack>
+          </Card>
+
+          <Card
             sx={{
-              flex: 1,
+              p: { xs: 2.5, md: 4 },
+              borderRadius: "1.5rem",
+              background:
+                "linear-gradient(160deg, rgba(54, 240, 194, 0.14), rgba(67, 181, 255, 0.08) 45%, rgba(252, 255, 252, 0.04))",
+              boxShadow: theme.shadows[3],
               display: "flex",
-              height: "auto",
-              overflow: "hidden",
-              padding: "1rem",
-              margin: "-1rem",
+              height: "100%",
             }}
+            data-aos={isMobile ? "fade-up" : "fade-left"}
           >
-            <Box
-              sx={{
-                display: "flex",
-                gap: "1rem",
-                flexDirection: "column",
-                backgroundColor: theme.palette.background.default,
-                boxShadow: theme.shadows[3],
-                borderRadius: "1rem",
-                justifyContent: "center",
-                alignItems: { xs: "center", md: "flex-start" },
-                boxSizing: "border-box",
-                padding: "2rem",
-                flex: 1,
-              }}
-              data-aos={isMobile ? "fade-up" : "fade-left"}
-            >
-              <Typography
-                color={theme.palette.text.primary}
-                variant={"h4"}
-                data-aos={isMobile ? "fade-up" : "fade-left"}
-              >
-                {t("contactForm.contactInfoTitle")}
-              </Typography>
-              {contactInfoOptions.map((item) => (
-                <Box
-                  key={item.label}
-                  sx={{ display: "flex", gap: ".5rem", alignItems: "center" }}
-                  data-aos={isMobile ? "fade-up" : "fade-left"}
-                >
-                  {item.icon}
-                  <Typography color={theme.palette.text.primary}>
-                    {item.label}
-                  </Typography>
-                </Box>
-              ))}
-              <Box
-                sx={{ display: "flex", gap: "1rem" }}
-                data-aos={isMobile ? "fade-up" : "fade-left"}
-              >
-                {/*<Box sx={iconStyle}>*/}
-                {/*  <FaInstagram*/}
-                {/*    size="1.5rem"*/}
-                {/*    color={theme.palette.text.primary}*/}
-                {/*  />*/}
-                {/*</Box>*/}
-                {/*<Box sx={iconStyle}>*/}
-                {/*  <FaFacebook*/}
-                {/*    size="1.5rem"*/}
-                {/*    color={theme.palette.text.primary}*/}
-                {/*  />*/}
-                {/*</Box>*/}
-                <Box
+            <Stack gap={3} justifyContent="space-between" width="100%">
+              <Box>
+                <Typography color={theme.palette.text.primary} variant={"h3"}>
+                  {t("contactForm.contactInfoTitle")}
+                </Typography>
+              </Box>
+
+              <Stack gap={1.5}>
+                {contactInfoOptions.map((item) => (
+                  <Stack
+                    key={item.label}
+                    direction="row"
+                    gap={1.5}
+                    alignItems="center"
+                    sx={{
+                      p: 1.5,
+                      borderRadius: "1rem",
+                      backgroundColor: "rgba(8, 10, 13, 0.48)",
+                      border: `1px solid ${theme.palette.divider}`,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "inline-flex",
+                        color: theme.palette.primary.main,
+                      }}
+                    >
+                      {item.icon}
+                    </Box>
+                    <Typography color={theme.palette.text.primary}>
+                      {item.label}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
+
+              <Stack direction="row" gap={1}>
+                <IconButton
                   component={Link}
                   href={"https://www.tiktok.com/@dionixridesrl"}
-                  sx={iconStyle}
+                  aria-label="TikTok Dionix Ride"
+                  sx={{
+                    color: theme.palette.text.primary,
+                    backgroundColor: "rgba(252, 255, 252, 0.08)",
+                    border: `1px solid ${theme.palette.divider}`,
+                    transition: "transform 180ms ease, background-color 180ms ease",
+                    "&:hover": {
+                      transform: "translateY(-2px)",
+                      backgroundColor: "rgba(54, 240, 194, 0.16)",
+                    },
+                  }}
                 >
-                  <FaTiktok size="1.5rem" color={theme.palette.text.primary} />
-                </Box>
-                <Box
+                  <FaTiktok size="1.25rem" />
+                </IconButton>
+                <IconButton
                   component={Link}
                   href={"https://wa.me/40770908789"}
                   target={"_blank"}
+                  rel="noreferrer"
+                  aria-label={"WhatsApp Dionix Ride"}
                   sx={{
-                    "&:hover": { scale: 1.2 },
-                    transition: "scale 0.1s ease",
+                    color: theme.palette.text.primary,
+                    backgroundColor: "rgba(252, 255, 252, 0.08)",
+                    border: `1px solid ${theme.palette.divider}`,
+                    transition: "transform 180ms ease, background-color 180ms ease",
+                    "&:hover": {
+                      transform: "translateY(-2px)",
+                      backgroundColor: "rgba(54, 240, 194, 0.16)",
+                    },
                   }}
-                  aria-label={"Linkedin"}
                 >
-                  <IoLogoWhatsapp
-                    size={"1.5rem"}
-                    color={theme.palette.text.primary}
-                  />
-                </Box>
-              </Box>
-            </Box>
-          </Box>
+                  <IoLogoWhatsapp size={"1.35rem"} />
+                </IconButton>
+              </Stack>
+            </Stack>
+          </Card>
         </Box>
       </Container>
     </Box>

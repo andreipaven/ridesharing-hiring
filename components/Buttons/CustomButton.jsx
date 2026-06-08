@@ -44,7 +44,7 @@ function CustomButton({
     >
       {children}
       {title && (
-        <Typography component={"p"} fontSize={fontSize} fontWeight={fontWeight}>
+        <Typography component={"span"} fontSize={fontSize} fontWeight={fontWeight}>
           {title}
         </Typography>
       )}

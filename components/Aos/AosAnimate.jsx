@@ -6,12 +6,18 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 export default function AosAnimate() {
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     AOS.init({
-      duration: 500,
-      easing: "ease-out",
-      offset: 20,
+      duration: prefersReducedMotion ? 0 : 650,
+      easing: "ease-out-cubic",
+      offset: 32,
+      once: true,
+      disable: prefersReducedMotion,
     });
   }, []);
 
-  return <></>;
+  return null;
 }

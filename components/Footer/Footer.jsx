@@ -1,12 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
+  ClickAwayListener,
   Container,
   Divider,
   Stack,
+  Tooltip,
   Typography,
   useTheme,
 } from "@mui/material";
@@ -19,7 +21,7 @@ function Footer() {
   const headerT = useTranslations("header");
   const theme = useTheme();
   const currentYear = new Date().getFullYear();
-
+  const [open, setOpen] = useState(false);
   return (
     <Box
       component="footer"
@@ -91,8 +93,26 @@ function Footer() {
             gap={{ xs: 1, sm: 2.5 }}
             color={theme.palette.text.secondary}
           >
-            <Typography component={"p"}>{t("links.terms")}</Typography>
-            <Typography component={"p"}>{t("links.privacy")}</Typography>
+            <ClickAwayListener onClickAway={() => setOpen(false)}>
+              <div>
+                <Tooltip
+                  open={open}
+                  disableFocusListener
+                  disableHoverListener
+                  disableTouchListener
+                  title="Site de portofoliu demonstrativ. Datele introduse sunt folosite doar pentru contact."
+                >
+                  <Typography
+                    component="p"
+                    sx={{ cursor: "pointer" }}
+                    onClick={() => setOpen(!open)}
+                  >
+                    {t("links.terms")}
+                  </Typography>
+                </Tooltip>
+              </div>
+            </ClickAwayListener>
+            {/*<Typography component={"p"}>{t("links.privacy")}</Typography>*/}
           </Stack>
 
           <Typography component={"p"} color={theme.palette.text.secondary}>

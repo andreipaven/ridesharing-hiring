@@ -312,6 +312,7 @@ function ApplicationForm() {
                   width: "7rem",
                   height: "5rem",
                   display: "inline-flex",
+                  textDecoration: "none",
                 }}
               >
                 <Logo width="100%" height="100%" />
@@ -319,33 +320,37 @@ function ApplicationForm() {
 
               <Box>
                 <Typography variant="h2">{t("cta.joinTeam")}</Typography>
-                <Typography color={theme.palette.text.secondary} sx={{ mt: 1.5 }}>
+                <Typography
+                  color={theme.palette.text.secondary}
+                  sx={{ mt: 1.5 }}
+                >
                   {t("cta.beBestDriver")}
                 </Typography>
               </Box>
 
               <Stack gap={1.25}>
-                {[t("benefits.items.schedule"), t("benefits.items.earnings")].map(
-                  (benefit) => (
-                    <Stack
-                      key={benefit}
-                      direction="row"
-                      gap={1.25}
-                      alignItems="center"
-                      sx={{
-                        p: 1.5,
-                        borderRadius: "1rem",
-                        backgroundColor: "rgba(8, 10, 13, 0.48)",
-                        border: `1px solid ${theme.palette.divider}`,
-                      }}
-                    >
-                      <CheckCircleOutlineIcon
-                        sx={{ color: theme.palette.primary.main }}
-                      />
-                      <Typography fontWeight={800}>{benefit}</Typography>
-                    </Stack>
-                  ),
-                )}
+                {[
+                  t("benefits.items.schedule"),
+                  t("benefits.items.earnings"),
+                ].map((benefit) => (
+                  <Stack
+                    key={benefit}
+                    direction="row"
+                    gap={1.25}
+                    alignItems="center"
+                    sx={{
+                      p: 1.5,
+                      borderRadius: "1rem",
+                      backgroundColor: "rgba(8, 10, 13, 0.48)",
+                      border: `1px solid ${theme.palette.divider}`,
+                    }}
+                  >
+                    <CheckCircleOutlineIcon
+                      sx={{ color: theme.palette.primary.main }}
+                    />
+                    <Typography fontWeight={800}>{benefit}</Typography>
+                  </Stack>
+                ))}
               </Stack>
 
               <Box
@@ -362,7 +367,10 @@ function ApplicationForm() {
                 }}
               >
                 <EmojiEventsIcon
-                  sx={{ fontSize: "3.75rem", color: theme.palette.secondary.contrastText }}
+                  sx={{
+                    fontSize: "3.75rem",
+                    color: theme.palette.secondary.contrastText,
+                  }}
                 />
               </Box>
             </Stack>

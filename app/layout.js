@@ -10,8 +10,8 @@ import AosAnimate from "@/components/Aos/AosAnimate";
 import React from "react";
 
 export const metadata = {
-  title: "Dionix Ride",
-  description: "Dionix Ride angajeaza soferi uber si bolt",
+  title: "Company name",
+  description: "Company name angajeaza soferi uber si bolt",
 };
 
 export default function RootLayout({ children }) {

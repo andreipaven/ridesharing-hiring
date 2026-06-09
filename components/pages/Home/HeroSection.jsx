@@ -52,7 +52,7 @@ function HeroSection() {
       >
         <Stack gap={3} sx={{ maxWidth: "32rem" }}>
           <Chip
-            label="Dionix Ride"
+            label="Company name"
             sx={{
               alignSelf: "flex-start",
               color: theme.palette.primary.light,
@@ -101,8 +101,7 @@ function HeroSection() {
               href={"/jobs"}
               endIcon={<ArrowForwardIcon />}
               sx={{
-                background:
-                  "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
+                background: "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
                 color: theme.palette.secondary.contrastText,
                 px: 3,
                 minHeight: 52,

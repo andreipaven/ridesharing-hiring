@@ -9,9 +9,9 @@ export async function POST(req) {
   const templateEmail = EmailTemplate({ name, message });
 
   const messageToSend = {
-    from: `Dionix Ride <${process.env.CONTACT_EMAIL}>`,
+    from: `Company name <${process.env.CONTACT_EMAIL}>`,
     to: process.env.CONTACT_EMAIL,
-    subject: "From Dionix Ride",
+    subject: "From Company name",
     replyTo: email,
     html: templateEmail,
   };

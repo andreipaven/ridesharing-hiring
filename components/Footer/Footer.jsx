@@ -48,11 +48,12 @@ function Footer() {
             <Box
               component={Link}
               href="/"
-              aria-label="Dionix Ride"
+              aria-label="Company name"
               sx={{
                 display: "inline-flex",
                 width: "5.5rem",
                 height: "3.3rem",
+                textDecoration: "none",
               }}
             >
               <Logo width="100%" height="100%" />
@@ -67,8 +68,7 @@ function Footer() {
             href="/jobs"
             sx={{
               alignSelf: { xs: "stretch", sm: "flex-start" },
-              background:
-                "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
+              background: "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
               color: theme.palette.secondary.contrastText,
               px: 3,
               boxShadow: "0 14px 36px rgba(54, 240, 194, 0.2)",

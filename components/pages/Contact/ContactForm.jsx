@@ -42,7 +42,7 @@ function ContactForm() {
     },
     {
       icon: <MdEmail color={theme.palette.text.primary} />,
-      label: "dionixride@yahoo.com",
+      label: "contact@domain.com",
     },
     {
       icon: <FaLocationDot color={theme.palette.text.primary} />,
@@ -253,49 +253,89 @@ function ContactForm() {
               </Box>
 
               <Stack gap={1.5}>
-                {contactInfoOptions.map((item) => (
-                  <Stack
-                    key={item.label}
-                    direction="row"
-                    gap={1.5}
-                    alignItems="center"
-                    sx={{
-                      p: 1.5,
-                      borderRadius: "1rem",
-                      backgroundColor: "rgba(8, 10, 13, 0.48)",
-                      border: `1px solid ${theme.palette.divider}`,
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: "inline-flex",
-                        color: theme.palette.primary.main,
-                      }}
-                    >
-                      {item.icon}
-                    </Box>
-                    <Typography color={theme.palette.text.primary}>
-                      {item.label}
-                    </Typography>
-                  </Stack>
-                ))}
+                <Stack
+                  component="a"
+                  href="tel:+40712345678"
+                  direction="row"
+                  gap={1.5}
+                  alignItems="center"
+                  sx={{
+                    p: 1.5,
+                    borderRadius: "1rem",
+                    backgroundColor: "rgba(8, 10, 13, 0.48)",
+                    border: `1px solid ${theme.palette.divider}`,
+                    textDecoration: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  <FaPhoneAlt color={theme.palette.text.primary} />
+                  <Typography color={theme.palette.text.primary}>
+                    +40 712 345 678
+                  </Typography>
+                </Stack>
+
+                <Stack
+                  component="a"
+                  href="mailto:contact@domain.com"
+                  direction="row"
+                  gap={1.5}
+                  alignItems="center"
+                  sx={{
+                    p: 1.5,
+                    borderRadius: "1rem",
+                    backgroundColor: "rgba(8, 10, 13, 0.48)",
+                    border: `1px solid ${theme.palette.divider}`,
+                    textDecoration: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  <MdEmail color={theme.palette.text.primary} />
+                  <Typography color={theme.palette.text.primary}>
+                    contact@domain.com
+                  </Typography>
+                </Stack>
+
+                <Stack
+                  component="a"
+                  href="https://maps.google.com/?q=Alba+Iulia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  direction="row"
+                  gap={1.5}
+                  alignItems="center"
+                  sx={{
+                    p: 1.5,
+                    borderRadius: "1rem",
+                    backgroundColor: "rgba(8, 10, 13, 0.48)",
+                    border: `1px solid ${theme.palette.divider}`,
+                    textDecoration: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  <FaLocationDot color={theme.palette.text.primary} />
+                  <Typography color={theme.palette.text.primary}>
+                    Alba Iulia, România
+                  </Typography>
+                </Stack>
               </Stack>
 
               <Stack direction="row" gap={1}>
                 <IconButton
                   component={Link}
-                  href={"https://www.tiktok.com/@dionixridesrl"}
-                  aria-label="TikTok Dionix Ride"
+                  href={"https://www.tiktok.com/"}
+                  aria-label="TikTok Company name"
                   sx={{
                     color: theme.palette.text.primary,
                     backgroundColor: "rgba(252, 255, 252, 0.08)",
                     border: `1px solid ${theme.palette.divider}`,
-                    transition: "transform 180ms ease, background-color 180ms ease",
+                    transition:
+                      "transform 180ms ease, background-color 180ms ease",
                     "&:hover": {
                       transform: "translateY(-2px)",
                       backgroundColor: "rgba(54, 240, 194, 0.16)",
                     },
                   }}
+                  target={"_blank"}
                 >
                   <FaTiktok size="1.25rem" />
                 </IconButton>
@@ -304,12 +344,13 @@ function ContactForm() {
                   href={"https://wa.me/40770908789"}
                   target={"_blank"}
                   rel="noreferrer"
-                  aria-label={"WhatsApp Dionix Ride"}
+                  aria-label={"WhatsApp Company name"}
                   sx={{
                     color: theme.palette.text.primary,
                     backgroundColor: "rgba(252, 255, 252, 0.08)",
                     border: `1px solid ${theme.palette.divider}`,
-                    transition: "transform 180ms ease, background-color 180ms ease",
+                    transition:
+                      "transform 180ms ease, background-color 180ms ease",
                     "&:hover": {
                       transform: "translateY(-2px)",
                       backgroundColor: "rgba(54, 240, 194, 0.16)",

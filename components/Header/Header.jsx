@@ -106,8 +106,7 @@ function Header() {
         </Button>
         <Button
           sx={{
-            background:
-              "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
+            background: "linear-gradient(135deg, #36F0C2 0%, #43B5FF 100%)",
             color: theme.palette.secondary.contrastText,
             textDecoration: "none",
             px: 2.4,
@@ -151,12 +150,13 @@ function Header() {
         <Box
           component={Link}
           href="/"
-          aria-label="Dionix Ride"
+          aria-label="Company name"
           sx={{
             display: "inline-flex",
             alignItems: "center",
             width: { xs: "4.25rem", md: "5rem" },
             height: { xs: "3rem", md: "3.35rem" },
+            textDecoration: "none",
           }}
         >
           <Logo width={"100%"} height={"100%"} />
@@ -208,10 +208,15 @@ function Header() {
                 color: theme.palette.text.primary,
                 p: 2,
               },
+              textDecoration: "none",
             }}
           >
             <Stack gap={2} height="100%">
-              <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+              >
                 <Logo width={"4.25rem"} height={"3rem"} />
                 <Button
                   onClick={toggleDrawer(false)}

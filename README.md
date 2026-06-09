@@ -14,6 +14,13 @@ pnpm dev
 bun dev
 ```
 
+The project is a landing page that provides detailed information about a company specializing in recruiting drivers for ride-sharing services. The website includes a dedicated section describing the company’s services, mission, and how it supports drivers in finding job opportunities in the ride-hailing industry.
+
+In addition, the site features a “Jobs” page where interested candidates can browse available positions and submit their CVs directly for employment consideration. This makes the platform both informational and functional, acting as a bridge between drivers and hiring opportunities.
+
+The project is built using Next.js with React and JavaScript, and styled with Material UI. It is designed as a portfolio project to demonstrate modern front-end development skills, component-based architecture, and responsive UI design.
+
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.

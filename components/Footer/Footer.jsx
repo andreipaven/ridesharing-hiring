@@ -100,7 +100,7 @@ function Footer() {
                   disableFocusListener
                   disableHoverListener
                   disableTouchListener
-                  title="Acesta este un site demonstrativ de portofoliu. Datele trimise prin formulare sunt utilizate doar pentru funcționalitatea aplicației (ex: contact sau rezervări) și nu sunt vândute sau distribuite către terți."
+                  title="Acesta este un site demonstrativ de portofoliu. Datele trimise prin formulare sunt utilizate doar pentru funcționalitatea aplicației (ex: contact sau trimitere cv) și nu sunt vândute sau distribuite către terți."
                 >
                   <Typography
                     component="p"
